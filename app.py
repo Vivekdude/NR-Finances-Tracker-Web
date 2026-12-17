@@ -17,7 +17,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 CURRENCIES = {'EUR', 'USD', 'INR', 'JPY', 'CNY', 'MYR', 'GBP', 'SGD', 'AED'}
 CATEGORIES = {'Food', 'Groceries', 'Apparel', 'Household', 'Pets', 'Social Life', 'Transport', 'Culture', 'Beauty', 'Health', 'Education', 'Gift', 'Miscelaneous', 'Bad Debt', 'Taxes', 'Salary', 'Business', 'Investments', 'Other'}
-ACCOUNTS = {'Cash', 'Card', 'Bank Accounts', 'Coupons'}
+ACCOUNTS = {'Cash', 'Credit Card', 'Bank Account', 'Gift Coupon'}
 FIELDS = ('type', 'date', 'category', 'amount', 'currency', 'account', 'note', 'description')
 
 

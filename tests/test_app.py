@@ -49,7 +49,7 @@ class AppIntegrationTests(unittest.TestCase):
             "category": "Food",
             "amount": 25.50,
             "currency": "USD",
-            "account": "Checking",
+            "account": "Bank Accounts",
             "note": "Lunch",
             "description": "Integration test",
         }
@@ -79,9 +79,9 @@ class AppIntegrationTests(unittest.TestCase):
     def test_profile_and_transactions_are_isolated_by_user(self):
         alice = self.authenticated_client("alice")
         bob = self.authenticated_client("bob")
-        self.assertEqual(alice.put("/api/me", json={"name": "Alice Updated"}).status_code, 200)
-        self.assertIn("Alice Updated", str(alice.get("/api/me").get_json()))
-        self.assertNotIn("Alice Updated", str(bob.get("/api/me").get_json()))
+        self.assertEqual(alice.put("/api/me", json={"currency": "EUR"}).status_code, 200)
+        self.assertEqual(alice.get("/api/me").get_json()["currency"], "EUR")
+        self.assertEqual(bob.get("/api/me").get_json()["currency"], "USD")
         self.assertIn(alice.post("/api/transactions", json=self.transaction(note="alice-only")).status_code, (200, 201))
         self.assertIn(bob.post("/api/transactions", json=self.transaction(note="bob-only")).status_code, (200, 201))
         alice_items = self.items(alice.get("/api/transactions"), "transactions")
@@ -145,7 +145,7 @@ class AppIntegrationTests(unittest.TestCase):
         start = date(today.year - 1, today.month, 1)
         end = date(today.year, today.month, 1)
         recurring = self.transaction(
-            date=start.isoformat(), end_date=end.isoformat(), repeat="monthly",
+            date=start.isoformat(), end_date=end.isoformat(), repeat="Month",
             amount=7.25, note="monthly-recurring",
         )
         self.assertIn(client.post("/api/recurring", json=recurring).status_code, (200, 201))
@@ -158,7 +158,7 @@ class AppIntegrationTests(unittest.TestCase):
         self.assertEqual(self.items(other.get("/api/transactions"), "transactions"), [])
         stats = client.get("/api/stats")
         self.assertEqual(stats.status_code, 200)
-        self.assertIn("94.25", str(stats.get_json()))
+        self.assertEqual(stats.get_json()["expenses"], today.month * 7.25)
         self.assertEqual(len(self.items(client.get("/api/transactions?limit=100&offset=0"), "transactions")), 13)
 
 

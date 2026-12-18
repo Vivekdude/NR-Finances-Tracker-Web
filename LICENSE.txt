@@ -1,0 +1,10 @@
+Personal and Not-for-Profit Use License
+
+Permission is granted to use, copy, and modify this software free of charge
+for personal and not-for-profit purposes only. Commercial use, including use
+in a for-profit business or commercial service, is not permitted without
+separate permission from the copyright holder.
+
+Redistributions must retain this notice. The software is provided "AS IS",
+without warranty of any kind. The copyright holder is not liable for any
+claim or damages arising from its use.
